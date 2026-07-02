@@ -8,12 +8,24 @@ using namespace std;
 struct Aluno {
     vector<float> notas;
     string nome;
+    float media;
 };
+
+float calcularMediaAluno(Aluno aluno){
+    float somaNota = 0;
+
+    for (int i = 0; i < aluno.notas.size(); i++) {
+        somaNota += aluno.notas[i];
+    }
+
+    return somaNota / aluno.notas.size();
+}
 
 int main () {
     setlocale(LC_ALL, "Portuguese");
 
     vector<Aluno> alunos;
+    float maiorMedia = 0;
 
     for (int i = 0; i < 5; i++) {
         Aluno alunoAtual;
@@ -29,10 +41,16 @@ int main () {
             alunoAtual.notas.push_back(nota);
         }
 
+        alunoAtual.media = calcularMediaAluno(alunoAtual);
+
+        if (i == 0 || alunoAtual.media > maiorMedia) {
+            maiorMedia = alunoAtual.media;
+        }
+
         alunos.push_back(alunoAtual);
     }
 
-    cout << "\n--- Lista de alunos ---\n";
+    cout << endl << "--- Lista de alunos ---" << endl;
 
     for (int i = 0; i < alunos.size(); i++) {
         cout << alunos[i].nome << " - Notas: ";
@@ -41,8 +59,18 @@ int main () {
             cout << nota << " ";
         }
 
+        cout << "| Média: " << alunos[i].media;
+
+        if (alunos[i].media >= 7) {
+            cout << " | Aprovado";
+        } else {
+            cout << " | Reprovado";
+        }
+
         cout << endl;
     }
+
+    cout << endl << "Maior média da turma: " << maiorMedia << endl;
 
     return 0;
 }
