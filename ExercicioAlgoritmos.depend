@@ -1,0 +1,7 @@
+# depslib dependency file v1.0
+1783008976 source:c:\users\admin\desktop\exercicioalgoritmos\main.cpp
+	<iostream>
+	<string>
+	<vector>
+	<locale.h>
+
